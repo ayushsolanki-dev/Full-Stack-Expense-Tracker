@@ -41,6 +41,7 @@ const Budget = mongoose.model(
 
 const app = express();
 app.use(cors(), express.json());
+
 const wrap = (fn) => (req, res, next) => fn(req, res).catch(next);
 const token = (u) => ({
   token: jwt.sign({ id: u._id }, process.env.JWT_SECRET, { expiresIn: "7d" }),
